@@ -13,127 +13,6 @@
       padding: 0;
     }
 
-    /* =========================
-   NAME SCREEN
-========================= */
-
-.name-screen {
-  flex: 1;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.name-box {
-  width: 100%;
-
-  background: rgba(16, 18, 26, 0.9);
-
-  border: 1px solid var(--border);
-
-  border-radius: 22px;
-
-  padding: 26px;
-
-  box-shadow:
-    0 20px 70px rgba(0, 0, 0, 0.35);
-
-  backdrop-filter: blur(18px);
-}
-
-.name-icon {
-  width: 50px;
-  height: 50px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 15px;
-
-  background: rgba(108, 99, 255, 0.14);
-
-  font-size: 22px;
-
-  margin-bottom: 18px;
-}
-
-.name-box h2 {
-  font-size: 21px;
-
-  margin-bottom: 8px;
-}
-
-.name-box p {
-  color: var(--muted);
-
-  font-size: 12.5px;
-
-  line-height: 1.6;
-
-  margin-bottom: 20px;
-}
-
-#nameInput {
-  width: 100%;
-
-  padding: 14px;
-
-  border-radius: 13px;
-
-  border: 1px solid var(--border);
-
-  outline: none;
-
-  background: var(--surface);
-
-  color: var(--text);
-
-  font-family: inherit;
-
-  font-size: 14px;
-}
-
-#nameInput:focus {
-  border-color: rgba(108, 99, 255, 0.7);
-}
-
-#nameInput::placeholder {
-  color: #626676;
-}
-
-.name-counter {
-  color: #555a69;
-
-  font-size: 10px;
-
-  margin-top: 7px;
-
-  text-align: right;
-}
-
-#startChatBtn {
-  width: 100%;
-
-  margin-top: 18px;
-
-  padding: 14px;
-
-  border-radius: 13px;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--accent),
-      var(--accent-2)
-    );
-
-  color: white;
-
-  font-size: 14px;
-
-  font-weight: 650;
-}
     :root {
       --bg: #07080d;
       --surface: #10121a;
@@ -226,7 +105,9 @@
       display: none !important;
     }
 
+    .welcome,
     .gate,
+    .name-screen,
     .lobby,
     .chat {
       flex: 1;
@@ -235,18 +116,12 @@
     }
 
     /* =========================
-       WELCOME SCREEN
+       WELCOME
     ========================= */
 
     .welcome {
-      flex: 1;
-
-      display: flex;
-      flex-direction: column;
-
       justify-content: center;
       align-items: center;
-
       text-align: center;
     }
 
@@ -343,14 +218,17 @@
     }
 
     /* =========================
-       AGE / SAFETY GATE
+       SAFETY / AGE
     ========================= */
 
     .gate {
       justify-content: center;
     }
 
-    .gate-box {
+    .gate-box,
+    .name-box {
+      width: 100%;
+
       background: rgba(16, 18, 26, 0.9);
 
       border: 1px solid var(--border);
@@ -365,7 +243,8 @@
         0 20px 70px rgba(0, 0, 0, 0.35);
     }
 
-    .gate-icon {
+    .gate-icon,
+    .name-icon {
       width: 50px;
       height: 50px;
 
@@ -381,7 +260,8 @@
       margin-bottom: 18px;
     }
 
-    .gate-box h2 {
+    .gate-box h2,
+    .name-box h2 {
       font-size: 21px;
 
       margin-bottom: 8px;
@@ -389,7 +269,8 @@
       letter-spacing: -0.5px;
     }
 
-    .gate-box p {
+    .gate-box p,
+    .name-box p {
       font-size: 12.5px;
 
       line-height: 1.65;
@@ -469,11 +350,11 @@
 
     button:disabled {
       opacity: 0.4;
-
       cursor: not-allowed;
     }
 
     #enterBtn,
+    #startChatBtn,
     #findBtn {
       width: 100%;
 
@@ -501,11 +382,66 @@
     }
 
     #enterBtn:not(:disabled):hover,
+    #startChatBtn:not(:disabled):hover,
     #findBtn:hover {
       transform: translateY(-1px);
 
       box-shadow:
         0 12px 35px rgba(108, 99, 255, 0.32);
+    }
+
+    /* =========================
+       NAME SCREEN
+    ========================= */
+
+    .name-screen {
+      justify-content: center;
+    }
+
+    .name-box {
+      padding: 26px;
+    }
+
+    .name-box p {
+      margin-bottom: 20px;
+    }
+
+    #nameInput {
+      width: 100%;
+
+      padding: 14px;
+
+      border-radius: 13px;
+
+      border: 1px solid var(--border);
+
+      outline: none;
+
+      background: var(--surface);
+
+      color: var(--text);
+
+      font-family: inherit;
+
+      font-size: 14px;
+    }
+
+    #nameInput:focus {
+      border-color: rgba(108, 99, 255, 0.7);
+    }
+
+    #nameInput::placeholder {
+      color: #626676;
+    }
+
+    .name-counter {
+      color: #555a69;
+
+      font-size: 10px;
+
+      margin-top: 7px;
+
+      text-align: right;
     }
 
     /* =========================
@@ -687,7 +623,6 @@
 
     #connId {
       font-size: 9px !important;
-
       color: #555 !important;
     }
 
@@ -886,7 +821,8 @@
         padding: 18px 14px 12px;
       }
 
-      .gate-box {
+      .gate-box,
+      .name-box {
         padding: 21px;
       }
 
@@ -934,11 +870,13 @@
       <h2>Meet someone new.</h2>
 
       <p>
-        Connect with a random stranger and have a
-        real-time anonymous conversation.
+        Connect with a random stranger and have
+        a real-time anonymous conversation.
       </p>
 
-      <button id="continueBtn" class="continue-btn">
+      <button
+        id="continueBtn"
+        class="continue-btn">
         Continue →
       </button>
 
@@ -952,7 +890,7 @@
 
 
     <!-- =========================
-         AGE / SAFETY GATE
+         SAFETY GATE
     ========================= -->
 
     <div id="gate" class="gate hidden">
@@ -968,12 +906,12 @@
         <p>
           RandomChat connects you with strangers in
           real time. Please read the safety information
-          and confirm the following before continuing.
+          before continuing.
         </p>
 
         <div class="important-note">
           ⚠️ <strong>Important:</strong>
-          This 18+ confirmation is self-attestation only.
+          The 18+ confirmation is self-attestation only.
           It does not verify your actual age or identity.
         </div>
 
@@ -1005,7 +943,9 @@
 
         </label>
 
-        <button id="enterBtn" disabled>
+        <button
+          id="enterBtn"
+          disabled>
           Enter RandomChat →
         </button>
 
@@ -1013,50 +953,58 @@
 
     </div>
 
+
     <!-- =========================
-     NAME SCREEN
-========================= -->
+         NAME SCREEN
+    ========================= -->
 
-<div id="nameScreen" class="name-screen hidden">
+    <div
+      id="nameScreen"
+      class="name-screen hidden">
 
-  <div class="name-box">
+      <div class="name-box">
 
-    <div class="name-icon">
-      👋
+        <div class="name-icon">
+          👋
+        </div>
+
+        <h2>What should we call you?</h2>
+
+        <p>
+          Choose a nickname to use while chatting.
+          Don't use your real name or personal information.
+        </p>
+
+        <input
+          id="nameInput"
+          type="text"
+          placeholder="Enter a nickname"
+          maxlength="20"
+          autocomplete="off"
+        />
+
+        <div class="name-counter">
+          Max 20 characters
+        </div>
+
+        <button
+          id="startChatBtn"
+          disabled>
+          Start RandomChat →
+        </button>
+
+      </div>
+
     </div>
 
-    <h2>What should we call you?</h2>
-
-    <p>
-      Choose a nickname to use while chatting.
-      Don't use your real name or personal information.
-    </p>
-
-    <input
-      id="nameInput"
-      type="text"
-      placeholder="Enter a nickname"
-      maxlength="20"
-      autocomplete="off"
-    />
-
-    <div class="name-counter">
-      Max 20 characters
-    </div>
-
-    <button id="startChatBtn" disabled>
-      Start RandomChat →
-    </button>
-
-  </div>
-
-</div>
 
     <!-- =========================
          LOBBY
     ========================= -->
 
-    <div id="lobby" class="lobby hidden">
+    <div
+      id="lobby"
+      class="lobby hidden">
 
       <div class="lobby-content">
 
@@ -1067,8 +1015,8 @@
         <h2>Who will you meet?</h2>
 
         <p class="lobby-description">
-          Get matched with a random stranger and start
-          a completely anonymous conversation.
+          Get matched with a random stranger and
+          start a completely anonymous conversation.
         </p>
 
         <button id="findBtn">
@@ -1097,7 +1045,9 @@
          CHAT
     ========================= -->
 
-    <div id="chatView" class="chat hidden">
+    <div
+      id="chatView"
+      class="chat hidden">
 
       <div class="chat-header">
 
@@ -1179,19 +1129,51 @@
   </div>
 
 
+  <!-- EXISTING APP JAVASCRIPT -->
+
   <script src="app.js"></script>
 
+
+  <!-- PAGE FLOW JAVASCRIPT -->
+
   <script>
-    /*
-      Welcome → Safety Gate
 
-      This does NOT replace your existing app.js.
-      It only controls the new first screen.
-    */
+    // Elements
 
-    const welcome = document.getElementById("welcome");
-    const gate = document.getElementById("gate");
-    const continueBtn = document.getElementById("continueBtn");
+    const welcome =
+      document.getElementById("welcome");
+
+    const gate =
+      document.getElementById("gate");
+
+    const continueBtn =
+      document.getElementById("continueBtn");
+
+    const enterBtn =
+      document.getElementById("enterBtn");
+
+    const ageCheckbox =
+      document.getElementById("ageCheckbox");
+
+    const rulesCheckbox =
+      document.getElementById("rulesCheckbox");
+
+    const nameScreen =
+      document.getElementById("nameScreen");
+
+    const nameInput =
+      document.getElementById("nameInput");
+
+    const startChatBtn =
+      document.getElementById("startChatBtn");
+
+    const lobby =
+      document.getElementById("lobby");
+
+
+    // =========================
+    // CONTINUE
+    // =========================
 
     continueBtn.addEventListener("click", () => {
 
@@ -1200,6 +1182,112 @@
       gate.classList.remove("hidden");
 
     });
+
+
+    // =========================
+    // CHECKBOXES
+    // =========================
+
+    function updateEnterButton() {
+
+      enterBtn.disabled =
+        !(ageCheckbox.checked &&
+          rulesCheckbox.checked);
+
+    }
+
+    ageCheckbox.addEventListener(
+      "change",
+      updateEnterButton
+    );
+
+    rulesCheckbox.addEventListener(
+      "change",
+      updateEnterButton
+    );
+
+
+    // =========================
+    // ENTER → NAME
+    // =========================
+
+    enterBtn.addEventListener("click", () => {
+
+      if (
+        !ageCheckbox.checked ||
+        !rulesCheckbox.checked
+      ) {
+        return;
+      }
+
+      gate.classList.add("hidden");
+
+      nameScreen.classList.remove("hidden");
+
+      setTimeout(() => {
+        nameInput.focus();
+      }, 100);
+
+    });
+
+
+    // =========================
+    // NAME INPUT
+    // =========================
+
+    nameInput.addEventListener("input", () => {
+
+      const nickname =
+        nameInput.value.trim();
+
+      startChatBtn.disabled =
+        nickname.length < 2;
+
+    });
+
+
+    // =========================
+    // NAME → LOBBY
+    // =========================
+
+    startChatBtn.addEventListener("click", () => {
+
+      const nickname =
+        nameInput.value.trim();
+
+      if (nickname.length < 2) {
+        return;
+      }
+
+      // Save nickname locally for now.
+      // Later this will be connected
+      // to the authenticated user account.
+
+      localStorage.setItem(
+        "randomchat_nickname",
+        nickname
+      );
+
+      nameScreen.classList.add("hidden");
+
+      lobby.classList.remove("hidden");
+
+    });
+
+
+    // Allow Enter key inside nickname field
+
+    nameInput.addEventListener("keydown", (event) => {
+
+      if (
+        event.key === "Enter" &&
+        !startChatBtn.disabled
+      ) {
+        startChatBtn.click();
+      }
+
+    });
+
   </script>
 
 </body>
